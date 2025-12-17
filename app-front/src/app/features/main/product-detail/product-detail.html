@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-center mt-4">
+    <div class="card w-50">
+        <div class="card-header">
+            <h4>product {{productId}}</h4>
+            <div>price : {{product?.price}}$</div>
+        </div>
+        <div class="card-body">
+            <p class="card-text">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi asperiores reiciendis earum commodi?
+                Fuga,
+                maiores cum. Dolorem, pariatur saepe illum minus minima accusantium autem quo commodi officia voluptatum
+                qui
+                sapiente?
+            </p>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+        </div>
+        <div class="card-footer">
+            <h3 class="text-primary text-center">{{product?.name}}</h3>
+        </div>
+    </div>
+</div>
+
+<app-comment [productId]="productId"></app-comment>

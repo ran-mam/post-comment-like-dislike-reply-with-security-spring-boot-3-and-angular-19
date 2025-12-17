@@ -1,0 +1,15 @@
+.form-label {
+    font-weight: 600;
+}
+
+.err-msg {
+    font-size: .8rem;
+}
+
+.form-control {
+    border: 2px solid black;
+}
+
+.form-control:focus {
+    box-shadow: none;
+}

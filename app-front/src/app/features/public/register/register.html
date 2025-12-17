@@ -1,0 +1,39 @@
+<div class="container w-50 mt-5">
+    <h4 class="text-center">Register</h4>
+     <p *ngIf="msgValid?.message" class="alert alert-info text-center my-2">{{msgValid.message}}</p>
+    <form [formGroup]="registerForm" (ngSubmit)="submitFrom()">
+        <div class="w-100 mb-4">
+            <label class="form-label">First name</label>
+            <input class="form-control" formControlName="firstName">
+            <span class="text-danger err-msg" *ngIf="msgValid?.firstName">{{msgValid.firstName}}</span>
+        </div>
+        <div class="w-100 mb-4">
+            <label class="form-label">Last name</label>
+            <input class="form-control" formControlName="lastName">
+            <span class="text-danger err-msg" *ngIf="msgValid?.lastName">{{msgValid.lastName}}</span>
+        </div>
+        <div class="w-100 mb-4">
+            <label class="form-label">Phone Number</label>
+            <input type="number" class="form-control" formControlName="phone">
+            <span class="text-danger err-msg" *ngIf="msgValid?.phone">{{msgValid.phone}}</span>
+        </div>
+        <div class="w-100 mb-4">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" formControlName="email">
+            <span class="text-danger err-msg" *ngIf="msgValid?.email">{{msgValid.email}}</span>
+        </div>
+        <div class="w-100 mb-4">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" formControlName="password">
+            <span class="text-danger err-msg" *ngIf="msgValid?.password">{{msgValid.password}}</span>
+        </div>
+        <div class="w-100 mb-4">
+            <label class="form-label">Confirm password</label>
+            <input class="form-control" type="password" formControlName="confirmPassword">
+            <span class="text-danger err-msg" *ngIf="msgValid?.confirmPassword">{{msgValid.confirmPassword}}</span>
+        </div>
+        <div class="text-center">
+            <button class="btn btn-primary w-25" type="submit">Register</button>
+        </div>
+    </form>
+</div>

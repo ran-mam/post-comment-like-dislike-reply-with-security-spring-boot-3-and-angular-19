@@ -1,0 +1,141 @@
+@if(!loadingComment) {
+<div class="container mt-5 bg-light">
+    @for (comment of comments; track comment.id;let i = $index) {
+    <div class="mt-3">
+        <hr>
+        <div class="d-flex">
+            <img src="avatar.jpg" class="rounded-circle" width="40" height="40">
+            <div class="mx-3">
+                @if(selfUserId === comment.userId) {
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold text-primary align-self-end">{{comment.userName}}</span>
+                    <span class="text-secondary date">{{comment.createdDate | date:'short'}}</span>
+                </div>
+                <div class="mb-2 w-70">{{comment.content}}</div>
+                <div class="d-flex gap-2">
+                    <button class="border-0 p-0 fa fa-thumbs-up" disabled>{{comment.countLike == 0 ? '' :
+                        comment.countLike}}</button>
+                    <button class="border-0 p-0 fa fa-thumbs-down" disabled>{{comment.countDislike == 0 ? ''
+                        :comment.countDislike}}</button>
+                    <button class="btn p-0 fa fa-trash" (click)="onDeleteComment(comment.id)"></button>
+
+                    <button class="btn btn-sm" (click)="onAnswer(i ,comment.id)">
+                        <i class="fa fa-reply"></i>
+                        Answer {{comment.countAnswer}}
+                    </button>
+                </div>
+                } @else {
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold align-self-end">{{comment.userName}}</span>
+                    <span class="text-secondary date">{{comment.createdDate | date:'short'}}</span>
+                </div>
+                <div class="mb-2 w-70">{{comment.content}}</div>
+                <div class="d-flex gap-2">
+                    <button class="btn p-0 fa fa-thumbs-up" [ngClass]="comment.selfLike ? 'text-primary' : ''"
+                        (click)="onLikeComment(comment.id)">{{comment.countLike == 0 ? '' :
+                        comment.countLike}}</button>
+
+                    <button class="btn p-0 fa fa-thumbs-down" [ngClass]="comment.selfDislike ? 'text-primary' : ''"
+                        (click)="onDislikeComment(comment.id)">{{comment.countDislike == 0 ? ''
+                        :comment.countDislike}}</button>
+
+                    <button class="btn btn-sm" (click)="onAnswer(i, comment.id)">
+                        <i class="fa fa-reply"></i>
+                        Answer {{comment.countAnswer}}
+                    </button>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- answer -->
+        @if(index===i && !loadingAnswer) {
+        @for (answer of answers; track answer.id) {
+        <div class="mt-3 main-answer">
+            <hr>
+            <div class="d-flex">
+                <img src="avatar.jpg" class="rounded-circle" width="40" height="40">
+                <div class="mx-3">
+                    @if(selfUserId === answer.userId) {
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold text-primary align-self-end">{{answer.userName}}</span>
+                        <span class="text-secondary date">{{answer.createdDate | date:'short'}}</span>
+                    </div>
+                    <div class="mb-2 w-70">{{answer.content}}</div>
+                    <div class="d-flex gap-2">
+                        <button class="border-0 p-0 fa fa-thumbs-up" disabled>{{answer.countLike == 0 ? '' :
+                            answer.countLike}}</button>
+                        <button class="border-0 p-0 fa fa-thumbs-down" disabled>{{answer.countDislike == 0 ? '' :
+                            answer.countDislike}}</button>
+                        <button class="btn p-0 fa fa-trash" (click)="onDeleteAnswer(answer.id,comment.id)"></button>
+                    </div>
+                    } @else {
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="fw-bold align-self-end">{{answer.userName}}</span>
+                        <span class="text-secondary date">{{answer.createdDate | date:'short'}}</span>
+                    </div>
+                    <div class="mb-2 w-70">{{answer.content}}</div>
+                    <div class="d-flex gap-2">
+                        <button class="btn p-0 fa fa-thumbs-up" (click)="onLikeAnswer(answer.id,comment.id)"
+                            [ngClass]="answer.selfLike ? 'text-primary' : ''">
+                            {{answer.countLike == 0 ? '' : answer.countLike}}
+                        </button>
+
+                        <button class="btn p-0 fa fa-thumbs-down" (click)="onDislikeAnswer(answer.id,comment.id)"
+                            [ngClass]="answer.selfDislike ? 'text-primary' : ''">
+                            {{answer.countDislike == 0 ? '' : answer.countDislike}}
+                        </button>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+        }
+        <!-- answer -->
+        <!-- answer Form -->
+        <div class="my-4 container">
+            <form [formGroup]="answerForm" (ngSubmit)="addAnswerToComment(comment.id)">
+                <div class="w-100 my-3">
+                    <textarea class="form-control" placeholder="Writte your answer"
+                        formControlName="content"></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Reply</button>
+            </form>
+        </div>
+        <!-- answer Form -->
+
+        @if(loadingAnswer) {
+        <!-- spinner -->
+        <div class="text-center my-3">
+            <div class="spinner-border" role="status">
+            </div>
+        </div>
+        <!-- spinner -->
+        }
+        }
+    </div>
+    }
+    <hr>
+</div>
+
+<!-- comment Form -->
+<div class="my-4 container">
+    <form [formGroup]="commentForm" (ngSubmit)="addComment()">
+        <div class="w-100 my-3">
+            <label class="form-label">Comment</label>
+            <textarea class="form-control" placeholder="Writte your comment" formControlName="content"></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Post</button>
+
+    </form>
+</div>
+<!-- commment Form -->
+}@else {
+<!-- spinner -->
+<div class="text-center my-4">
+    <div class="spinner-border" role="status"> <!-- text-primary/secondary -->
+    </div>
+</div>
+<!-- spinner -->
+}

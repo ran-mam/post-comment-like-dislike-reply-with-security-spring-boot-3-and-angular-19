@@ -1,0 +1,53 @@
+<!-- navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Offcanvas navbar large">
+    <div class="container-fluid">
+        <!-- logo -->
+        <img src="chat-comment-conversation-svgrepo-com.svg" width="40">
+        <!-- logo -->
+
+        <!-- toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar2"
+            aria-controls="offcanvasNavbar2" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- toggler -->
+
+        <!-- offcanvas -->
+        <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasNavbar2"
+            aria-labelledby="offcanvasNavbar2Label">
+            <div class="offcanvas-header">
+                <!-- title -->
+                <h5 class="offcanvas-title" id="offcanvasNavbar2Label">Menu</h5>
+                <!-- title -->
+
+                <!-- close offcanvas -->
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                    aria-label="Close"></button>
+                <!-- close offcanvas -->
+            </div>
+            <div class="offcanvas-body">
+                <!-- menu link -->
+                <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                    @if(!isLogged) {
+                    <li class="nav-item">
+                        <a class="nav-link" routerLink="/public/register">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" routerLink="/public/login">Login</a>
+                    </li>
+                    } @else {
+                    <li class="nav-item active">
+                        <a class="nav-link" routerLink="/main/list-product">Home <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item logout">
+                        <button class="nav-link" (click)="logout()">Logout</button>
+                    </li>
+                    }
+                </ul>
+                <!-- menu link -->
+            </div>
+        </div>
+        <!-- offcanvas -->
+    </div>
+</nav>
+<!-- navbar -->
